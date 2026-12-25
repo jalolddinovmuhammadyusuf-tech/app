@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="apple sayti — Savatcha va Telegram bot orqali tezkor buyurtma berish sahifasi." />
+  <title>Savatcha — apple sayti</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Font Awesome 6 -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-blue" aria-hidden="true"></div>
+  <div class="bg-orb orb-pink" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="apple sayti bosh sahifa">
+        <span class="logo-icon"><i class="fa-brands fa-apple"></i></span>
+        <span class="logo-text">apple <span class="gradient-text">sayti</span></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Asosiy navigatsiya">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link" data-i18n="nav_home">Bosh sahifa</a></li>
+          <li><a href="products.html" class="nav-link" data-i18n="nav_products">Katalog</a></li>
+          <li><a href="favorites.html" class="nav-link" data-i18n="nav_favorites">Sevimlilar</a></li>
+          <li><a href="cart.html" class="nav-link active" data-i18n="nav_cart">Savatcha</a></li>
+          <li><a href="about.html" class="nav-link" data-i18n="nav_about">Biz haqimizda</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switcher" role="group" aria-label="Tilni tanlash">
+          <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Mavzuni almashtirish">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+
+        <a href="favorites.html" class="icon-btn badge-btn" aria-label="Sevimlilar">
+          <i class="fa-regular fa-heart"></i>
+          <span class="action-badge" id="favCount">0</span>
+        </a>
+
+        <a href="cart.html" class="icon-btn badge-btn" aria-label="Savatcha">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="action-badge" id="cartCount">0</span>
+        </a>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menyuni ochish">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html" data-i18n="nav_home">Bosh sahifa</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span data-i18n="nav_cart">Savatcha</span>
+        </div>
+        <h1 class="page-title" data-i18n="cart_title">
+          Sizning <span class="gradient-text">savatchangiz</span>
+        </h1>
+        <p class="page-subtitle" data-i18n="cart_subtitle">
+          Buyurtmangizni tekshiring va ma'lumotlaringizni qoldiring — buyurtma darhol Telegram botimizga yuboriladi.
+        </p>
+      </div>
+    </section>
+
+    <section class="section cart-section">
+      <div class="container">
+        <!-- Savatcha bo'sh bo'lganda -->
+        <div class="empty-state glass-card hidden" id="cartEmptyState">
+          <div class="empty-icon blue">
+            <i class="fa-solid fa-bag-shopping"></i>
+          </div>
+          <h3 data-i18n="cart_empty_title">Savatchangiz bo'sh</h3>
+          <p data-i18n="cart_empty_desc">
+            Katalogdan o'zingizga yoqqan Apple mahsulotlarini tanlab, savatchaga qo'shing.
+          </p>
+          <a href="products.html" class="btn btn-primary btn-lg">
+            <span data-i18n="hero_cta_primary">Katalogni ko'rish</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Savatcha to'la bo'lganda -->
+        <div class="cart-layout" id="cartContentLayout">
+          <!-- Chap taraf: Mahsulotlar ro'yxati -->
+          <div class="cart-items-col">
+            <div class="cart-list-header glass-card">
+              <h3 data-i18n="cart_items_heading">Tanlangan mahsulotlar</h3>
+              <button type="button" class="text-btn danger" id="clearCartBtn">
+                <i class="fa-regular fa-trash-can"></i>
+                <span data-i18n="cart_clear">Savatchani tozalash</span>
+              </button>
+            </div>
+
+            <div class="cart-items-list" id="cartItemsList">
+              <!-- script.js orqali to'ldiriladi -->
+            </div>
+          </div>
+
+          <!-- O'ng taraf: Buyurtma xulosasi va Telegram Checkout formasi -->
+          <aside class="cart-summary-col">
+            <div class="checkout-card glass-card">
+              <h3 class="checkout-title" data-i18n="order_summary">Buyurtma xulosasi</h3>
+
+              <!-- Promokod -->
+              <div class="promo-code-box">
+                <input
+                  type="text"
+                  id="promoCodeInput"
+                  placeholder="Promokod (masalan: APPLE10)"
+                  data-i18n-placeholder="promo_placeholder"
+                />
+                <button type="button" class="btn btn-glass" id="applyPromoBtn" data-i18n="promo_apply">
+                  Qo'llash
+                </button>
+              </div>
+              <p class="promo-hint" id="promoFeedback"></p>
+
+              <!-- Narxlar hisobi -->
+              <div class="summary-rows">
+                <div class="summary-row">
+                  <span data-i18n="sum_subtotal">Mahsulotlar narxi</span>
+                  <strong id="summarySubtotal">$0</strong>
+                </div>
+                <div class="summary-row">
+                  <span data-i18n="sum_discount">Chegirma</span>
+                  <strong class="discount-text" id="summaryDiscount">-$0</strong>
+                </div>
+                <div class="summary-row">
+                  <span data-i18n="sum_delivery">Yetkazib berish</span>
+                  <strong class="free-text" data-i18n="sum_free">Bepul</strong>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-row total">
+                  <span data-i18n="sum_total">Jami to'lov</span>
+                  <strong class="gradient-text" id="summaryTotal">$0</strong>
+                </div>
+              </div>
+
+              <!-- Telegram botga yuborish formasi -->
+              <form class="checkout-form" id="checkoutForm">
+                <h4 class="form-section-title">
+                  <i class="fa-brands fa-telegram"></i>
+                  <span data-i18n="checkout_form_title">Buyurtmani rasmiylashtirish</span>
+                </h4>
+
+                <div class="form-group">
+                  <label for="customerName" data-i18n="label_name">Ism va familiyangiz *</label>
+                  <input
+                    type="text"
+                    id="customerName"
+                    required
+                    placeholder="Masalan: Sardor Aliyev"
+                    data-i18n-placeholder="ph_name"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="customerPhone" data-i18n="label_phone">Telefon raqamingiz *</label>
+                  <input
+                    type="tel"
+                    id="customerPhone"
+                    required
+                    placeholder="+998 90 123 45 67"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="customerTelegram" data-i18n="label_tg">Telegram username (ixtiyoriy)</label>
+                  <input
+                    type="text"
+                    id="customerTelegram"
+                    placeholder="@username"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="customerAddress" data-i18n="label_address">Yetkazib berish manzili *</label>
+                  <textarea
+                    id="customerAddress"
+                    rows="2"
+                    required
+                    placeholder="Shahar, tuman, ko'cha va uy raqami"
+                    data-i18n-placeholder="ph_address"
+                  ></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="paymentMethod" data-i18n="label_payment">To'lov turi</label>
+                  <select id="paymentMethod" class="custom-select">
+                    <option value="Naqd (yetkazib berganda)" data-i18n="pay_cash">Naqd pul (yetkazib berganda)</option>
+                    <option value="Click / Payme" data-i18n="pay_online">Click / Payme</option>
+                    <option value="Uzcard / Humo karta" data-i18n="pay_card">Uzcard / Humo karta</option>
+                    <option value="Muddatli to'lov (0%)" data-i18n="pay_installment">Muddatli to'lov</option>
+                  </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-lg" id="submitOrderBtn">
+                  <i class="fa-brands fa-telegram"></i>
+                  <span data-i18n="btn_place_order">Buyurtmani Telegramga yuborish</span>
+                </button>
+              </form>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Buyurtma muvaffaqiyatli yuborildi modali -->
+  <div class="modal-overlay" id="orderSuccessModal" aria-hidden="true">
+    <div class="modal-card glass-card success-modal" role="dialog" aria-modal="true">
+      <div class="success-icon">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h2 data-i18n="order_ok_title">Buyurtmangiz qabul qilindi!</h2>
+      <p id="orderSuccessDetails" data-i18n="order_ok_desc">
+        Buyurtma ma'lumotlari Telegram botimizga muvaffaqiyatli yuborildi. Menejerimiz tez orada siz bilan bog'lanadi.
+      </p>
+      <a href="products.html" class="btn btn-primary btn-lg" data-i18n="btn_continue_shop">
+        Xaridni davom ettirish
+      </a>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear">2026</span> <strong>apple sayti</strong>. <span data-i18n="footer_rights">Barcha huquqlar himoyalangan.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Yuqoriga">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

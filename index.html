@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="apple sayti — O'zbekistondagi rasmiy va ishonchli Apple mahsulotlari internet-do'koni. iPhone, MacBook, iPad, Apple Watch va AirPods." />
+  <meta name="keywords" content="apple sayti, iPhone, MacBook, iPad, AirPods, Apple Watch, Toshkent, Apple do'kon" />
+  <meta name="author" content="apple sayti" />
+  <title>apple sayti — Rasmiy Apple Do'koni</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome 6 Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <!-- Asosiy CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Fon uchun bezakli havorang va pushtirang nurli sharlar -->
+  <div class="bg-orb orb-blue" aria-hidden="true"></div>
+  <div class="bg-orb orb-pink" aria-hidden="true"></div>
+  <div class="bg-orb orb-mixed" aria-hidden="true"></div>
+
+  <!-- Yuklanish ekrani (Preloader) -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-logo">
+        <i class="fa-brands fa-apple"></i>
+      </div>
+      <div class="preloader-text">apple sayti</div>
+      <div class="preloader-bar">
+        <div class="preloader-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yuqori e'lonlar lentasi (Announcement Bar) -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <p data-i18n="announce_text">
+        <i class="fa-solid fa-bolt"></i>
+        Toshkent bo'ylab 2 soat ichida bepul yetkazib berish! Barcha mahsulotlarga 1 yillik rasmiy kafolat.
+      </p>
+      <a href="products.html" class="announcement-link" data-i18n="announce_btn">
+        Xarid qilish <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- Navigatsiya paneli (Header / Navbar) -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <!-- Logotip -->
+      <a href="index.html" class="brand-logo" aria-label="apple sayti bosh sahifa">
+        <span class="logo-icon">
+          <i class="fa-brands fa-apple"></i>
+        </span>
+        <span class="logo-text">apple <span class="gradient-text">sayti</span></span>
+      </a>
+
+      <!-- Asosiy menyu -->
+      <nav class="main-nav" id="mainNav" aria-label="Asosiy navigatsiya">
+        <ul class="nav-list">
+          <li>
+            <a href="index.html" class="nav-link active" data-i18n="nav_home">Bosh sahifa</a>
+          </li>
+          <li>
+            <a href="products.html" class="nav-link" data-i18n="nav_products">Katalog</a>
+          </li>
+          <li>
+            <a href="favorites.html" class="nav-link" data-i18n="nav_favorites">Sevimlilar</a>
+          </li>
+          <li>
+            <a href="cart.html" class="nav-link" data-i18n="nav_cart">Savatcha</a>
+          </li>
+          <li>
+            <a href="about.html" class="nav-link" data-i18n="nav_about">Biz haqimizda</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- O'ng tarafdagi boshqaruv tugmalari -->
+      <div class="header-actions">
+        <!-- Til almashtirgich (UZ / RU / EN) -->
+        <div class="lang-switcher" role="group" aria-label="Tilni tanlash">
+          <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <!-- Dark / Light Mode tugmasi -->
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="themeToggle"
+          aria-label="Mavzuni almashtirish"
+          title="Dark / Light Mode"
+        >
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+
+        <!-- Sevimlilar (Favorites) -->
+        <a
+          href="favorites.html"
+          class="icon-btn badge-btn"
+          aria-label="Sevimli mahsulotlar"
+          title="Sevimlilar"
+        >
+          <i class="fa-regular fa-heart"></i>
+          <span class="action-badge" id="favCount">0</span>
+        </a>
+
+        <!-- Savatcha (Cart) -->
+        <a
+          href="cart.html"
+          class="icon-btn badge-btn"
+          aria-label="Savatcha"
+          title="Savatcha"
+        >
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="action-badge" id="cartCount">0</span>
+        </a>
+
+        <!-- Mobil menyu tugmasi -->
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Menyuni ochish"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge glass-pill">
+            <span class="pulse-dot"></span>
+            <span data-i18n="hero_badge">2026 Yangi Kolleksiya · Rasmiy Kafolat</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n="hero_title">
+            Kelajak texnologiyasi <span class="gradient-text">apple sayti</span> bilan qo'lingizda
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero_subtitle">
+            Original iPhone, MacBook, iPad, Apple Watch va AirPods qurilmalarini eng qulay narxlarda xarid qiling.
+            Havorang va pushtirang nafislikdagi zamonaviy xarid tajribasi.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="products.html" class="btn btn-primary btn-lg">
+              <span data-i18n="hero_cta_primary">Katalogni ko'rish</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#featured" class="btn btn-glass btn-lg">
+              <i class="fa-solid fa-fire"></i>
+              <span data-i18n="hero_cta_secondary">Ommabop modellar</span>
+            </a>
+          </div>
+
+          <!-- Hero statistika -->
+          <div class="hero-stats">
+            <div class="stat-item glass-card-mini">
+              <strong class="gradient-text">15,000+</strong>
+              <span data-i18n="stat_clients">Mamnun mijozlar</span>
+            </div>
+            <div class="stat-item glass-card-mini">
+              <strong class="gradient-text">100%</strong>
+              <span data-i18n="stat_original">Original mahsulot</span>
+            </div>
+            <div class="stat-item glass-card-mini">
+              <strong class="gradient-text">2 soat</strong>
+              <span data-i18n="stat_delivery">Tez yetkazish</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero vizual qismi (haqiqiy Apple rasmlari) -->
+        <div class="hero-visual">
+          <div class="hero-card-main glass-card">
+            <div class="hero-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1000&q=85"
+                alt="iPhone Pro Max — apple sayti"
+                class="hero-main-img"
+              />
+            </div>
+            <div class="hero-floating-card floating-top glass-card">
+              <div class="floating-icon blue">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <div>
+                <h4 data-i18n="hero_float_1_title">1 yil kafolat</h4>
+                <p data-i18n="hero_float_1_sub">Rasmiy servis</p>
+              </div>
+            </div>
+            <div class="hero-floating-card floating-bottom glass-card">
+              <div class="floating-icon pink">
+                <i class="fa-solid fa-truck-fast"></i>
+              </div>
+              <div>
+                <h4 data-i18n="hero_float_2_title">Bepul yetkazish</h4>
+                <p data-i18n="hero_float_2_sub">Toshkent bo'ylab</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KATEGORIYALAR BO'LIMI -->
+    <section class="section categories-section" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="cat_kicker">Kategoriyalar</span>
+            <h2 class="section-title" data-i18n="cat_title">
+              O'zingizga mos <span class="gradient-text">Apple</span> qurilmasini tanlang
+            </h2>
+          </div>
+          <a href="products.html" class="section-link" data-i18n="view_all">
+            Barchasini ko'rish <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="categories-grid">
+          <a href="products.html?category=iphone" class="category-card glass-card">
+            <div class="category-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&w=600&q=80"
+                alt="iPhone"
+                loading="lazy"
+              />
+            </div>
+            <div class="category-info">
+              <h3>iPhone</h3>
+              <p data-i18n="cat_iphone_sub">Flagman smartfonlar</p>
+              <span class="category-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="products.html?category=macbook" class="category-card glass-card">
+            <div class="category-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80"
+                alt="MacBook"
+                loading="lazy"
+              />
+            </div>
+            <div class="category-info">
+              <h3>MacBook</h3>
+              <p data-i18n="cat_mac_sub">Kuchli noutbuklar</p>
+              <span class="category-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="products.html?category=ipad" class="category-card glass-card">
+            <div class="category-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=600&q=80"
+                alt="iPad"
+                loading="lazy"
+              />
+            </div>
+            <div class="category-info">
+              <h3>iPad</h3>
+              <p data-i18n="cat_ipad_sub">Ijod va o'qish uchun</p>
+              <span class="category-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="products.html?category=watch" class="category-card glass-card">
+            <div class="category-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=600&q=80"
+                alt="Apple Watch"
+                loading="lazy"
+              />
+            </div>
+            <div class="category-info">
+              <h3>Apple Watch</h3>
+              <p data-i18n="cat_watch_sub">Aqlli soatlar</p>
+              <span class="category-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="products.html?category=airpods" class="category-card glass-card">
+            <div class="category-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=600&q=80"
+                alt="AirPods"
+                loading="lazy"
+              />
+            </div>
+            <div class="category-info">
+              <h3>AirPods</h3>
+              <p data-i18n="cat_airpods_sub">Simsiz quloqchinlar</p>
+              <span class="category-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OMMABOP MAHSULOTLAR (JS ORQALI DINAMIK YUKLANADI) -->
+    <section class="section featured-section" id="featured">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="feat_kicker">Eng ko'p sotilganlar</span>
+            <h2 class="section-title" data-i18n="feat_title">
+              Ommabop <span class="gradient-text">mahsulotlar</span>
+            </h2>
+          </div>
+          <div class="filter-pills" id="homeFilterPills">
+            <button type="button" class="pill-btn active" data-home-filter="all" data-i18n="filter_all">Barchasi</button>
+            <button type="button" class="pill-btn" data-home-filter="iphone">iPhone</button>
+            <button type="button" class="pill-btn" data-home-filter="macbook">MacBook</button>
+            <button type="button" class="pill-btn" data-home-filter="airpods">AirPods</button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="featuredProductsGrid">
+          <!-- script.js orqali to'ldiriladi -->
+        </div>
+
+        <div class="section-center-cta">
+          <a href="products.html" class="btn btn-primary btn-lg">
+            <span data-i18n="btn_explore_all">Barcha mahsulotlarni ko'rish</span>
+            <i class="fa-solid fa-grid-2"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. AKSIYA VA CHEGIRMA BANNERI -->
+    <section class="section promo-section">
+      <div class="container">
+        <div class="promo-banner glass-card">
+          <div class="promo-content">
+            <span class="promo-tag">
+              <i class="fa-solid fa-sparkles"></i>
+              <span data-i18n="promo_tag">Maxsus Taklif</span>
+            </span>
+            <h2 data-i18n="promo_title">
+              Yangi MacBook Pro M3 — <span class="gradient-text">15% chegirma</span> bilan
+            </h2>
+            <p data-i18n="promo_desc">
+              Aksiya doirasida xarid qiling va original Apple USB-C adapteri hamda himoya g'ilofini sovg'a sifatida qo'lga kiriting.
+            </p>
+
+            <div class="countdown-timer" id="promoCountdown">
+              <div class="time-box">
+                <strong id="cdDays">02</strong>
+                <span data-i18n="cd_days">Kun</span>
+              </div>
+              <div class="time-box">
+                <strong id="cdHours">14</strong>
+                <span data-i18n="cd_hours">Soat</span>
+              </div>
+              <div class="time-box">
+                <strong id="cdMinutes">38</strong>
+                <span data-i18n="cd_mins">Daqiqa</span>
+              </div>
+              <div class="time-box">
+                <strong id="cdSeconds">45</strong>
+                <span data-i18n="cd_secs">Soniya</span>
+              </div>
+            </div>
+
+            <a href="products.html?category=macbook" class="btn btn-primary btn-lg">
+              <span data-i18n="promo_btn">Chegirmadan foydalanish</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+          <div class="promo-visual">
+            <img
+              src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=900&q=85"
+              alt="MacBook Pro Maxsus taklif"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. NIMA UCHUN AYNAN BIZ? (AFZALLIKLAR) -->
+    <section class="section features-section">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-kicker" data-i18n="why_kicker">Afzalliklar</span>
+          <h2 class="section-title" data-i18n="why_title">
+            Nima uchun mijozlar <span class="gradient-text">apple sayti</span>ni tanlashadi?
+          </h2>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card glass-card">
+            <div class="feature-icon blue">
+              <i class="fa-solid fa-certificate"></i>
+            </div>
+            <h3 data-i18n="feat_1_title">100% Original Mahsulot</h3>
+            <p data-i18n="feat_1_desc">
+              Har bir qurilma rasmiy Apple serial raqami orqali tekshiriladi va muhrlangan holda topshiriladi.
+            </p>
+          </article>
+
+          <article class="feature-card glass-card">
+            <div class="feature-icon pink">
+              <i class="fa-solid fa-truck-fast"></i>
+            </div>
+            <h3 data-i18n="feat_2_title">Tezkor Yetkazib Berish</h3>
+            <p data-i18n="feat_2_desc">
+              Toshkent shahri bo'ylab 2 soat ichida, viloyatlarga esa 24 soat ichida ishonchli kuryer orqali.
+            </p>
+          </article>
+
+          <article class="feature-card glass-card">
+            <div class="feature-icon mixed">
+              <i class="fa-brands fa-telegram"></i>
+            </div>
+            <h3 data-i18n="feat_3_title">Telegram Orqali Tez Tasdiq</h3>
+            <p data-i18n="feat_3_desc">
+              Buyurtma berishingiz bilan ma'lumotlar Telegram botimizga tushadi va menejer darhol bog'lanadi.
+            </p>
+          </article>
+
+          <article class="feature-card glass-card">
+            <div class="feature-icon blue">
+              <i class="fa-solid fa-rotate-left"></i>
+            </div>
+            <h3 data-i18n="feat_4_title">14 Kun Qaytarish</h3>
+            <p data-i18n="feat_4_desc">
+              Agar qurilma sizga ma'qul kelmasa yoki texnik nuqsoni bo'lsa, 14 kun ichida almashtirib beramiz.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MIJOZLAR FIKRLARI -->
+    <section class="section reviews-section">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-kicker" data-i18n="rev_kicker">Fikrlar</span>
+          <h2 class="section-title" data-i18n="rev_title">
+            Xaridorlarimiz <span class="gradient-text">nima deydi?</span>
+          </h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card glass-card">
+            <div class="review-stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="review-text" data-i18n="rev_1_text">
+              "iPhone 15 Pro buyurtma qildim, rostdan ham 1.5 soatda yetkazib berishdi. Telegram bot orqali hammasi juda qulay ishlarkan!"
+            </p>
+            <div class="review-author">
+              <div class="author-avatar blue">A</div>
+              <div>
+                <h4>Azizbek Karimov</h4>
+                <span data-i18n="rev_verified">Tasdiqlangan xaridor</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card glass-card">
+            <div class="review-stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="review-text" data-i18n="rev_2_text">
+              "Sayt dizayni juda chiroyli, havorang va pushtirang ranglar zo'r tanlangan. MacBook Air M3 oldim, original chiqdi."
+            </p>
+            <div class="review-author">
+              <div class="author-avatar pink">M</div>
+              <div>
+                <h4>Madina Rasulova</h4>
+                <span data-i18n="rev_verified">Tasdiqlangan xaridor</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card glass-card">
+            <div class="review-stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star-half-stroke"></i>
+            </div>
+            <p class="review-text" data-i18n="rev_3_text">
+              "AirPods Pro 2 hamda Apple Watch Series 9 ni birga buyurtma qildim. Narxlari boshqa do'konlardan ancha qulay ekan."
+            </p>
+            <div class="review-author">
+              <div class="author-avatar mixed">J</div>
+              <div>
+                <h4>Javohir To'rayev</h4>
+                <span data-i18n="rev_verified">Tasdiqlangan xaridor</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. YANGILIKLARGA OBUNA (NEWSLETTER) -->
+    <section class="section newsletter-section">
+      <div class="container">
+        <div class="newsletter-box glass-card">
+          <div class="newsletter-content">
+            <h2 data-i18n="news_title">
+              Yangi Apple mahsulotlari va <span class="gradient-text">chegirmalardan</span> birinchi xabardor bo'ling
+            </h2>
+            <p data-i18n="news_desc">
+              Elektron pochtangizni qoldiring — biz faqat eng foydali takliflarni yuboramiz.
+            </p>
+          </div>
+          <form class="newsletter-form" id="newsletterForm">
+            <input
+              type="email"
+              id="newsletterEmail"
+              required
+              placeholder="email@example.com"
+              data-i18n-placeholder="news_placeholder"
+            />
+            <button type="submit" class="btn btn-primary">
+              <span data-i18n="news_btn">Obuna bo'lish</span>
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">
+            <span class="logo-icon"><i class="fa-brands fa-apple"></i></span>
+            <span class="logo-text">apple <span class="gradient-text">sayti</span></span>
+          </a>
+          <p data-i18n="footer_desc">
+            Original Apple qurilmalari do'koni. Tezkor yetkazib berish, rasmiy kafolat va qulay xizmat.
+          </p>
+          <div class="social-links">
+            <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer_pages">Sahifalar</h4>
+          <ul>
+            <li><a href="index.html" data-i18n="nav_home">Bosh sahifa</a></li>
+            <li><a href="products.html" data-i18n="nav_products">Katalog</a></li>
+            <li><a href="favorites.html" data-i18n="nav_favorites">Sevimlilar</a></li>
+            <li><a href="cart.html" data-i18n="nav_cart">Savatcha</a></li>
+            <li><a href="about.html" data-i18n="nav_about">Biz haqimizda</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer_cats">Kategoriyalar</h4>
+          <ul>
+            <li><a href="products.html?category=iphone">iPhone</a></li>
+            <li><a href="products.html?category=macbook">MacBook</a></li>
+            <li><a href="products.html?category=ipad">iPad</a></li>
+            <li><a href="products.html?category=watch">Apple Watch</a></li>
+            <li><a href="products.html?category=airpods">AirPods</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer_contact">Aloqa</h4>
+          <ul class="contact-list">
+            <li><i class="fa-solid fa-location-dot"></i> Toshkent sh., Shayxontohur tumani</li>
+            <li><i class="fa-solid fa-phone"></i> +998 90 123 45 67</li>
+            <li><i class="fa-solid fa-envelope"></i> info@applesayti.uz</li>
+            <li><i class="fa-solid fa-clock"></i> Har kuni: 09:00 – 22:00</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear">2026</span> <strong>apple sayti</strong>. <span data-i18n="footer_rights">Barcha huquqlar himoyalangan.</span></p>
+        <div class="payment-badges">
+          <span><i class="fa-brands fa-cc-visa"></i> Visa</span>
+          <span><i class="fa-brands fa-cc-mastercard"></i> MasterCard</span>
+          <span><i class="fa-solid fa-credit-card"></i> Uzcard / Humo</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tezkor ko'rish modali (Quick View Modal) -->
+  <div class="modal-overlay" id="quickViewModal" aria-hidden="true">
+    <div class="modal-card glass-card" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+      <button type="button" class="modal-close" id="closeQuickView" aria-label="Yopish">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="qv-grid" id="quickViewContent">
+        <!-- script.js orqali to'ldiriladi -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Yuqoriga qaytish tugmasi -->
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Yuqoriga qaytish">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Toast bildirishnomalar konteyneri -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Ma'lumotlar va asosiy JS -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

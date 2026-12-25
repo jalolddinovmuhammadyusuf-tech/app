@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="apple sayti — Sevimli Apple mahsulotlaringiz ro'yxati (Избранное / Favorites)." />
+  <title>Sevimlilar — apple sayti</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome 6 -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-blue" aria-hidden="true"></div>
+  <div class="bg-orb orb-pink" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="apple sayti bosh sahifa">
+        <span class="logo-icon"><i class="fa-brands fa-apple"></i></span>
+        <span class="logo-text">apple <span class="gradient-text">sayti</span></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Asosiy navigatsiya">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link" data-i18n="nav_home">Bosh sahifa</a></li>
+          <li><a href="products.html" class="nav-link" data-i18n="nav_products">Katalog</a></li>
+          <li><a href="favorites.html" class="nav-link active" data-i18n="nav_favorites">Sevimlilar</a></li>
+          <li><a href="cart.html" class="nav-link" data-i18n="nav_cart">Savatcha</a></li>
+          <li><a href="about.html" class="nav-link" data-i18n="nav_about">Biz haqimizda</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switcher" role="group" aria-label="Tilni tanlash">
+          <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Mavzuni almashtirish">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+
+        <a href="favorites.html" class="icon-btn badge-btn" aria-label="Sevimlilar">
+          <i class="fa-regular fa-heart"></i>
+          <span class="action-badge" id="favCount">0</span>
+        </a>
+
+        <a href="cart.html" class="icon-btn badge-btn" aria-label="Savatcha">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="action-badge" id="cartCount">0</span>
+        </a>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menyuni ochish">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html" data-i18n="nav_home">Bosh sahifa</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span data-i18n="nav_favorites">Sevimlilar</span>
+        </div>
+        <div class="page-hero-row">
+          <div>
+            <h1 class="page-title" data-i18n="fav_title">
+              Sevimli <span class="gradient-text">mahsulotlaringiz</span>
+            </h1>
+            <p class="page-subtitle" data-i18n="fav_subtitle">
+              Yoqtirgan Apple qurilmalaringizni shu yerda saqlang va istalgan vaqtda savatchaga qo'shing.
+            </p>
+          </div>
+          <div class="page-hero-actions" id="favActionsBar">
+            <button type="button" class="btn btn-primary" id="moveAllFavToCart">
+              <i class="fa-solid fa-cart-plus"></i>
+              <span data-i18n="fav_move_all">Barchasini savatchaga</span>
+            </button>
+            <button type="button" class="btn btn-glass" id="clearAllFavs">
+              <i class="fa-regular fa-trash-can"></i>
+              <span data-i18n="fav_clear_all">Ro'yxatni tozalash</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="products-grid" id="favoritesProductsGrid">
+          <!-- script.js orqali to'ldiriladi -->
+        </div>
+
+        <div class="empty-state glass-card hidden" id="favoritesEmptyState">
+          <div class="empty-icon pink">
+            <i class="fa-regular fa-heart"></i>
+          </div>
+          <h3 data-i18n="fav_empty_title">Sevimlilar ro'yxati bo'sh</h3>
+          <p data-i18n="fav_empty_desc">
+            Mahsulot kartochkasidagi yurakcha belgisini bosib, o'zingizga yoqqan qurilmalarni saqlab qo'ying.
+          </p>
+          <a href="products.html" class="btn btn-primary btn-lg">
+            <span data-i18n="hero_cta_primary">Katalogni ko'rish</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">
+            <span class="logo-icon"><i class="fa-brands fa-apple"></i></span>
+            <span class="logo-text">apple <span class="gradient-text">sayti</span></span>
+          </a>
+          <p data-i18n="footer_desc">
+            Original Apple qurilmalari do'koni. Tezkor yetkazib berish, rasmiy kafolat va qulay xizmat.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_pages">Sahifalar</h4>
+          <ul>
+            <li><a href="index.html" data-i18n="nav_home">Bosh sahifa</a></li>
+            <li><a href="products.html" data-i18n="nav_products">Katalog</a></li>
+            <li><a href="favorites.html" data-i18n="nav_favorites">Sevimlilar</a></li>
+            <li><a href="cart.html" data-i18n="nav_cart">Savatcha</a></li>
+            <li><a href="about.html" data-i18n="nav_about">Biz haqimizda</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_contact">Aloqa</h4>
+          <ul class="contact-list">
+            <li><i class="fa-solid fa-location-dot"></i> Toshkent sh., Shayxontohur tumani</li>
+            <li><i class="fa-solid fa-phone"></i> +998 90 123 45 67</li>
+            <li><i class="fa-solid fa-envelope"></i> info@applesayti.uz</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear">2026</span> <strong>apple sayti</strong>. <span data-i18n="footer_rights">Barcha huquqlar himoyalangan.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div class="modal-overlay" id="quickViewModal" aria-hidden="true">
+    <div class="modal-card glass-card" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" id="closeQuickView" aria-label="Yopish">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="qv-grid" id="quickViewContent"></div>
+    </div>
+  </div>
+
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Yuqoriga">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

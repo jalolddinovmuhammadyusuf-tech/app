@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="apple sayti — Barcha Apple mahsulotlari katalogi: iPhone, MacBook, iPad, Apple Watch va AirPods." />
+  <title>Katalog — apple sayti</title>
+    <link rel="stylesheet" href="style.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome 6 -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Bezakli fon nurlari -->
+  <div class="bg-orb orb-blue" aria-hidden="true"></div>
+  <div class="bg-orb orb-pink" aria-hidden="true"></div>
+
+  <!-- Yuqori e'lonlar lentasi -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <p data-i18n="announce_text">
+        <i class="fa-solid fa-bolt"></i>
+        Toshkent bo'ylab 2 soat ichida bepul yetkazib berish! Barcha mahsulotlarga 1 yillik rasmiy kafolat.
+      </p>
+      <a href="cart.html" class="announcement-link" data-i18n="nav_cart">
+        Savatcha <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="apple sayti bosh sahifa">
+        <span class="logo-icon"><i class="fa-brands fa-apple"></i></span>
+        <span class="logo-text">apple <span class="gradient-text">sayti</span></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Asosiy navigatsiya">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link" data-i18n="nav_home">Bosh sahifa</a></li>
+          <li><a href="products.html" class="nav-link active" data-i18n="nav_products">Katalog</a></li>
+          <li><a href="favorites.html" class="nav-link" data-i18n="nav_favorites">Sevimlilar</a></li>
+          <li><a href="cart.html" class="nav-link" data-i18n="nav_cart">Savatcha</a></li>
+          <li><a href="about.html" class="nav-link" data-i18n="nav_about">Biz haqimizda</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switcher" role="group" aria-label="Tilni tanlash">
+          <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Mavzuni almashtirish">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+
+        <a href="favorites.html" class="icon-btn badge-btn" aria-label="Sevimlilar">
+          <i class="fa-regular fa-heart"></i>
+          <span class="action-badge" id="favCount">0</span>
+        </a>
+
+        <a href="cart.html" class="icon-btn badge-btn" aria-label="Savatcha">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="action-badge" id="cartCount">0</span>
+        </a>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menyuni ochish">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sahifa sarlavhasi (Page Hero) -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html" data-i18n="nav_home">Bosh sahifa</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span data-i18n="nav_products">Katalog</span>
+        </div>
+        <h1 class="page-title" data-i18n="catalog_title">
+          Barcha <span class="gradient-text">Apple</span> mahsulotlari
+        </h1>
+        <p class="page-subtitle" data-i18n="catalog_subtitle">
+          Original iPhone, MacBook, iPad, Apple Watch va AirPods modellarini qidiruv va filterlar yordamida osongina toping.
+        </p>
+      </div>
+    </section>
+
+    <!-- Katalog asosiy qismi -->
+    <section class="section catalog-section">
+      <div class="container catalog-layout">
+        <!-- Chap taraf: Filterlar paneli -->
+        <aside class="catalog-sidebar glass-card" id="catalogSidebar">
+          <div class="sidebar-header">
+            <h3><i class="fa-solid fa-sliders"></i> <span data-i18n="filter_title">Filterlar</span></h3>
+            <button type="button" class="text-btn" id="resetFiltersBtn" data-i18n="filter_reset">Tozalash</button>
+          </div>
+
+          <!-- Qidiruv -->
+          <div class="filter-group">
+            <label for="catalogSearch" data-i18n="search_label">Qidiruv</label>
+            <div class="search-input-wrap">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input
+                type="text"
+                id="catalogSearch"
+                placeholder="iPhone 15, MacBook..."
+                data-i18n-placeholder="search_placeholder"
+              />
+            </div>
+          </div>
+
+          <!-- Kategoriyalar -->
+          <div class="filter-group">
+            <label data-i18n="cat_kicker">Kategoriyalar</label>
+            <div class="category-filter-list" id="categoryFilterList">
+              <button type="button" class="cat-filter-btn active" data-category="all">
+                <span><i class="fa-solid fa-border-all"></i> <span data-i18n="filter_all">Barchasi</span></span>
+                <span class="cat-count" id="countAll">0</span>
+              </button>
+              <button type="button" class="cat-filter-btn" data-category="iphone">
+                <span><i class="fa-solid fa-mobile-screen-button"></i> iPhone</span>
+                <span class="cat-count" id="countIphone">0</span>
+              </button>
+              <button type="button" class="cat-filter-btn" data-category="macbook">
+                <span><i class="fa-solid fa-laptop"></i> MacBook</span>
+                <span class="cat-count" id="countMacbook">0</span>
+              </button>
+              <button type="button" class="cat-filter-btn" data-category="ipad">
+                <span><i class="fa-solid fa-tablet-screen-button"></i> iPad</span>
+                <span class="cat-count" id="countIpad">0</span>
+              </button>
+              <button type="button" class="cat-filter-btn" data-category="watch">
+                <span><i class="fa-solid fa-clock"></i> Apple Watch</span>
+                <span class="cat-count" id="countWatch">0</span>
+              </button>
+              <button type="button" class="cat-filter-btn" data-category="airpods">
+                <span><i class="fa-solid fa-headphones"></i> AirPods</span>
+                <span class="cat-count" id="countAirpods">0</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Narx bo'yicha filter -->
+          <div class="filter-group">
+            <div class="range-header">
+              <label for="priceRange" data-i18n="price_max">Maksimal narx</label>
+              <strong class="gradient-text" id="priceRangeValue">$3,000</strong>
+            </div>
+            <input
+              type="range"
+              id="priceRange"
+              min="100"
+              max="3500"
+              step="50"
+              value="3500"
+              class="custom-range"
+            />
+            <div class="range-limits">
+              <span>$100</span>
+              <span>$3,500</span>
+            </div>
+          </div>
+
+          <!-- Faqat chegirmadagilar -->
+          <div class="filter-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="onlyDiscountCheck" />
+              <span class="custom-checkbox"></span>
+              <span data-i18n="only_discount">Faqat chegirmadagilar</span>
+            </label>
+          </div>
+        </aside>
+
+        <!-- O'ng taraf: Mahsulotlar ro'yxati -->
+        <div class="catalog-main">
+          <!-- Yuqori boshqaruv paneli -->
+          <div class="catalog-toolbar glass-card">
+            <div class="results-info">
+              <span id="resultsCount">0</span> <span data-i18n="products_found">ta mahsulot topildi</span>
+            </div>
+
+            <div class="toolbar-controls">
+              <div class="sort-wrap">
+                <label for="sortSelect" class="sr-only">Saralash</label>
+                <select id="sortSelect" class="custom-select">
+                  <option value="featured" data-i18n="sort_featured">Ommabopligi bo'yicha</option>
+                  <option value="price-asc" data-i18n="sort_price_asc">Arzondan qimmatga</option>
+                  <option value="price-desc" data-i18n="sort_price_desc">Qimmatdan arzonga</option>
+                  <option value="name-asc" data-i18n="sort_name_asc">Nomi bo'yicha (A-Z)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mahsulotlar gridi -->
+          <div class="products-grid catalog-grid" id="catalogProductsGrid">
+            <!-- script.js orqali to'ldiriladi -->
+          </div>
+
+          <!-- Bo'sh natija holati -->
+          <div class="empty-state glass-card hidden" id="catalogEmptyState">
+            <div class="empty-icon">
+              <i class="fa-solid fa-box-open"></i>
+            </div>
+            <h3 data-i18n="empty_search_title">Mahsulot topilmadi</h3>
+            <p data-i18n="empty_search_desc">Qidiruv so'zini yoki filter sozlamalarini o'zgartirib ko'ring.</p>
+            <button type="button" class="btn btn-primary" id="emptyResetBtn" data-i18n="filter_reset">Filterlarni tozalash</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">
+            <span class="logo-icon"><i class="fa-brands fa-apple"></i></span>
+            <span class="logo-text">apple <span class="gradient-text">sayti</span></span>
+          </a>
+          <p data-i18n="footer_desc">
+            Original Apple qurilmalari do'koni. Tezkor yetkazib berish, rasmiy kafolat va qulay xizmat.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_pages">Sahifalar</h4>
+          <ul>
+            <li><a href="index.html" data-i18n="nav_home">Bosh sahifa</a></li>
+            <li><a href="products.html" data-i18n="nav_products">Katalog</a></li>
+            <li><a href="favorites.html" data-i18n="nav_favorites">Sevimlilar</a></li>
+            <li><a href="cart.html" data-i18n="nav_cart">Savatcha</a></li>
+            <li><a href="about.html" data-i18n="nav_about">Biz haqimizda</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_contact">Aloqa</h4>
+          <ul class="contact-list">
+            <li><i class="fa-solid fa-location-dot"></i> Toshkent sh., Shayxontohur tumani</li>
+            <li><i class="fa-solid fa-phone"></i> +998 90 123 45 67</li>
+            <li><i class="fa-solid fa-envelope"></i> info@applesayti.uz</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear">2026</span> <strong>apple sayti</strong>. <span data-i18n="footer_rights">Barcha huquqlar himoyalangan.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div class="modal-overlay" id="quickViewModal" aria-hidden="true">
+    <div class="modal-card glass-card" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" id="closeQuickView" aria-label="Yopish">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="qv-grid" id="quickViewContent"></div>
+    </div>
+  </div>
+
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Yuqoriga">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
